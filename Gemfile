@@ -12,5 +12,6 @@ group :development do
   gem "rubocop", "~> 1.21"
   gem "rubocop-minitest"
   gem "dry-cli", "~> 1.2"
+  gem "simplecov", "~> 0.22", require: false
 end
 

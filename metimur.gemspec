@@ -33,6 +33,5 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "dry-inflector"
   spec.add_dependency "parser"
-  spec.add_dependency "simplecov"
   spec.metadata["rubygems_mfa_required"] = "true"
 end
