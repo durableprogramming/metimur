@@ -27,7 +27,7 @@ module Metimur
     action = Actions::SetYardComment.new
     lines = File.readlines(file_path)
     result = action.call(lines.join, line_number, comment)
-    File.write(file_path, result.join("\n"))
+    File.write(file_path, result.join("\n") + (lines.last&.end_with?("\n") ? "\n" : ""))
   end
 
   def self.set_file_header_comment(file_path, comment)

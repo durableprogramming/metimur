@@ -103,4 +103,14 @@ class SetYardCommentTest < Minitest::Test
     refute_match(/# Old comment/, result.join("\n"))
     assert_match(/def test_method/, result.join("\n"))
   end
+
+  def test_set_yard_comment_on_file_preserves_trailing_newline
+    path = File.join(Dir.tmpdir, "test.rb")
+
+    Metimur.set_yard_comment(path, 3, "New comment")
+
+    contents = File.read(path)
+    assert_match(/  # New comment\n  def test_method/, contents)
+    assert contents.end_with?("end\n"), "expected trailing newline to be preserved"
+  end
 end

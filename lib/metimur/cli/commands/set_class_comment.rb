@@ -35,7 +35,7 @@ module Metimur
           when "yard"
             action = Actions::SetYardComment.new
             result = action.call(lines.join, line_number, comment)
-            File.write(path, result.join("\n"))
+            File.write(path, result.join("\n") + (lines.last&.end_with?("\n") ? "\n" : ""))
           else
             action = Actions::SetFileHeaderComment.new(path, comment)
             action.call
