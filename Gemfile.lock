@@ -2,6 +2,7 @@ PATH
   remote: .
   specs:
     metimur (0.1.0)
+      dry-cli (~> 1.2)
       dry-inflector
       parser
 
@@ -58,7 +59,6 @@ PLATFORMS
 
 DEPENDENCIES
   bundler (~> 2.0)
-  dry-cli (~> 1.2)
   metimur!
   minitest (~> 5.0)
   rake (~> 13.0)

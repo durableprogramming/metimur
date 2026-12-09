@@ -20,6 +20,7 @@ Gem::Specification.new do |spec|
 
   spec.files = Dir.glob(%w[
                           lib/**/*
+                          exe/*
                           *.gemspec
                           LICENSE.txt
                           CHANGELOG.md
@@ -31,6 +32,7 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
+  spec.add_dependency "dry-cli", "~> 1.2"
   spec.add_dependency "dry-inflector"
   spec.add_dependency "parser"
   spec.metadata["rubygems_mfa_required"] = "true"

@@ -37,6 +37,32 @@ jobs:
         printf 'class Foo\n  # Does bar\n  def bar; end\nend\n' > "$RUNNER_TEMP/expected.rb"
         diff -u "$RUNNER_TEMP/expected.rb" "$RUNNER_TEMP/foo.rb"
 
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.3'
+        bundler-cache: true
+
+    - name: Build the gem
+      run: gem build metimur.gemspec -o "$RUNNER_TEMP/metimur.gem"
+
+    # Install into an empty GEM_HOME, outside Bundler, so the CLI only sees
+    # the files and runtime dependencies the gem actually declares.
+    - name: Install and run the packaged CLI
+      run: |
+        export GEM_HOME="$RUNNER_TEMP/gemhome" GEM_PATH="$RUNNER_TEMP/gemhome"
+        unset BUNDLE_GEMFILE RUBYOPT
+        gem install --no-document "$RUNNER_TEMP/metimur.gem"
+        printf 'class Foo\n  def bar; end\nend\n' > "$RUNNER_TEMP/foo.rb"
+        "$GEM_HOME/bin/metimur" set_method_comment "$RUNNER_TEMP/foo.rb" bar "Does bar"
+        grep -q '# Does bar' "$RUNNER_TEMP/foo.rb"
+
   lint:
     runs-on: ubuntu-latest
 
