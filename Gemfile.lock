@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    metimur (0.1.0)
+    metimur (0.2.0)
       dry-cli (~> 1.2)
       dry-inflector
       parser

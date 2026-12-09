@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 - Require Ruby >= 3.2 (was >= 2.6, which the dependencies no longer supported)
 - Fix `NameError` raised by `SetYardComment.new`, which broke the `set_*_comment` commands
 - Preserve the trailing newline when writing comments to a file
