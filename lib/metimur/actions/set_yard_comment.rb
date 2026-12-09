@@ -12,8 +12,6 @@ module Metimur
       attr_accessor :file_path, :comment_lines
 
       def initialize
-        @file_path = file_path
-        line_number
         @line_prefix = "XXXX"
       end
 
