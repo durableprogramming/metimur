@@ -13,7 +13,7 @@ GEM
     docile (1.4.1)
     dry-cli (1.2.0)
     dry-inflector (1.2.0)
-    json (2.10.1)
+    json (2.21.2)
     language_server-protocol (3.17.0.4)
     lint_roller (1.1.0)
     minitest (5.25.4)
@@ -67,4 +67,4 @@ DEPENDENCIES
   rubocop-minitest
 
 BUNDLED WITH
-   2.6.2
+   2.7.2
